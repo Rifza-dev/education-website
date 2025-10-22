@@ -36,7 +36,7 @@
                                    class="inline-block text-sky-700 hover:text-sky-900 font-medium transition">
                                     Edit
                                 </a>
-                                <form action="#" method="POST" class="inline-block"
+                                <form action="{{route('admin.test.delete', $test->id)}}" method="POST" class="inline-block"
                                       onsubmit="return confirm('Are you sure you want to delete this test?')">
                                     @csrf
                                     @method('DELETE')

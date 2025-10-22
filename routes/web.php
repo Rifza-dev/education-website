@@ -55,6 +55,7 @@ Route::prefix('admin')->group(function () {
     Route::get('/users', [AdminController::class, 'users'])->name('admin.users');
     Route::get('/users/create', [AdminController::class, 'createUser'])->name('users.create');
     Route::post('/users', [AdminController::class, 'storeUser'])->name('admin.users.store');
+    Route::delete('/user/delete/{classId}', [AdminController::class, 'deleteUser'])->name('admin.user.delete');
     Route::get('/classes', [ClassController::class, 'index'])->name('admin.classes');
     Route::get('/class/create', [ClassController::class, 'create'])->name('class.create');
     Route::post('/class/store', [ClassController::class, 'store'])->name('admin.class.store');
@@ -75,6 +76,7 @@ Route::prefix('admin')->group(function () {
     Route::post('admin/test/name', [TestController::class, 'testName'])->name('admin.test.name');
     Route::post('admin/test/store', [TestController::class, 'store'])->name('admin.test.store');
     Route::get('/admin/class/{batch}', [TestController::class, 'AdminStudentClass'])->name('admin-student-class');
+    Route::delete('/test/delete/{testId}', [TestController::class, 'delete'])->name('admin.test.delete');
 });
 Route::get('admin/homepage', function () {
     return view('admin.homepage');

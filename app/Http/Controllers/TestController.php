@@ -75,4 +75,9 @@ class TestController extends Controller
         $view->subjects = Book::where('class_id', $batch)->get();
         return $view;
     }
+    public function delete($id)
+    {
+        Test::find($id)->delete();
+        return redirect()->route('admin.allTests');
+    }
 }
